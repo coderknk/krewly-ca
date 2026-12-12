@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Krewly frontend self-check</title>
+  <link rel="icon" href="../assets/images/logo-mark.svg" type="image/svg+xml">
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #16243d; }
+    li.pass::marker { content: "✔  "; color: #17854f; }
+    li.fail { color: #c42129; font-weight: 600; }
+    li.fail::marker { content: "✘  "; }
+    #summary { padding: .75rem 1rem; border-radius: .5rem; background: #f4f7fb; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>Krewly frontend self-check</h1>
+  <p>Runs against the mock API. Serve the project over HTTP and open <code>/tests/</code>. No dependencies.</p>
+  <p id="summary" role="status">Running…</p>
+  <ol id="results"></ol>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/mock-data.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/forms.js"></script>
+  <script>
+    (async () => {
+      const results = [];
+      const check = (name, cond) => results.push({ name, ok: !!cond });
+      API_CONFIG.MOCK_DELAY_MS = 0;
+
+      // Validators (Canadian formats)
+      const { phone, postal, url } = KrForms.VALIDATORS;
+      check("phone accepts (416) 555-0123", phone("(416) 555-0123"));
+      check("phone accepts +1 604 555 0142", phone("+1 604 555 0142"));
+      check("phone rejects 123-4567", !phone("123-4567"));
+      check("phone rejects area code starting with 1", !phone("116 555 0123"));
+      check("postal accepts M5V 2T6 / m5v2t6", postal("M5V 2T6") && postal("m5v2t6"));
+      check("postal rejects D1A 1A1 (D unused)", !postal("D1A 1A1"));
+      check("postal rejects 12345", !postal("12345"));
+      check("url accepts https://example.ca", url("https://example.ca"));
+      check("url rejects javascript:alert(1)", !url("javascript:alert(1)"));
+
+      // Formatting & escaping
+      check("currency formats CAD", /\$1,200/.test(Kr.fmt.currency(1200)) && /7\.50/.test(Kr.fmt.currency(7.5)));
+      check("phone formats to +1 (416) 555-0101", Kr.fmt.phone("+14165550101") === "+1 (416) 555-0101");
+      check("tel link is E.164", Kr.fmt.tel("416-555-0101") === "tel:+14165550101");
+      check("date-only ISO keeps the same calendar day", /2/.test(Kr.fmt.date("2026-11-02")) && !/Nov 1,/.test(Kr.fmt.date("2026-11-02")));
+      check("esc() neutralises HTML", Kr.esc('<img src=x onerror="a">') === "&lt;img src=x onerror=&quot;a&quot;&gt;");
+      check("business card escapes names", !Kr.ui.businessCard({ ...MOCK_DATA.businesses[0], name: "<b>x</b>" }).includes("<b>x</b>"));
+      check("verified badge only when verified === true", Kr.ui.verifiedBadge({ verified: "yes" }) === "" && Kr.ui.verifiedBadge({ verified: true }) !== "");
+
+      // Mock API contract
+      const all = await KrApi.getBusinesses({});
+      check("GET /businesses returns data + meta", Array.isArray(all.data) && all.meta.total === MOCK_DATA.businesses.length);
+      check("pagination: per_page respected", all.data.length === SITE_CONFIG.PAGE_SIZE && all.meta.total_pages === Math.ceil(all.meta.total / SITE_CONFIG.PAGE_SIZE));
+      const toronto = await KrApi.getBusinesses({ category: "photographer", city: "Toronto", sort: "rating" });
+      check("filter category + city", toronto.data.length === 1 && toronto.data[0].slug === "premium-event-photography");
+      const postalHit = await KrApi.getBusinesses({ location: "M5V 2T6" });
+      check("location matches postal FSA", postalHit.data.every(b => b.postal_code.startsWith("M5V")) && postalHit.meta.total === 1);
+      const rated = await KrApi.getBusinesses({ rating: 4.8, sort: "rating", per_page: 50 });
+      check("rating filter + sort", rated.data.every(b => b.rating >= 4.8) && rated.data.every((b, i, a) => !i || a[i - 1].rating >= b.rating));
+      const accents = await KrApi.getBusinesses({ location: "montreal" });
+      check("search ignores accents (montreal → Montréal)", accents.meta.total === 1);
+      const plural = await KrApi.getBusinesses({ q: "photographers" });
+      check("search tolerates plurals", plural.meta.total >= 3);
+      let notFound = null;
+      try { await KrApi.getBusinessBySlug("nope"); } catch (e) { notFound = e; }
+      check("unknown slug → ApiError 404", notFound instanceof KrApi.ApiError && notFound.status === 404);
+      const home = (await KrApi.getHomepageData()).data;
+      check("homepage payload has all sections", ["hero_slides", "categories", "popular_businesses", "recent_businesses", "testimonials", "blogs"].every(k => Array.isArray(home[k])));
+
+      // Booking forms
+      const types = Object.keys(KrForms.BOOKING_TYPES);
+      check("every mock booking_type has a form", MOCK_DATA.businesses.every(b => types.includes(b.booking_type)));
+      const box = document.createElement("div");
+      for (const type of types) {
+        const biz = MOCK_DATA.businesses.find(b => b.booking_type === type) || { ...MOCK_DATA.businesses[0], booking_type: type };
+        KrForms.mountBookingForm(box, biz);
+        const form = box.querySelector("form");
+        check(`${type}: renders with consent + customer fields`, form.dataset.bookingType === type && form.elements.consent && form.elements.email && form.elements.phone);
+      }
+      KrForms.mountBookingForm(box, { ...MOCK_DATA.businesses[0], booking_type: "something-new" });
+      check("unknown booking_type falls back to enquiry form", box.querySelector("form").dataset.bookingType === "contact");
+
+      document.getElementById("results").innerHTML = results.map(r => `<li class="${r.ok ? "pass" : "fail"}">${Kr.esc(r.name)}</li>`).join("");
+      const failed = results.filter(r => !r.ok).length;
+      document.getElementById("summary").textContent = failed ? `${failed} of ${results.length} checks FAILED` : `All ${results.length} checks passed`;
+      document.title = failed ? "FAIL – Krewly self-check" : "PASS – Krewly self-check";
+    })().catch(err => { document.getElementById("summary").textContent = `Self-check crashed: ${err.message}`; document.title = "FAIL – Krewly self-check"; });
+  </script>
+</body>
+</html>

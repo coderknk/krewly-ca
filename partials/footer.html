@@ -1,0 +1,63 @@
+<!-- Krewly shared footer. Production: render server-side (see docs/BACKEND-HANDOVER.md). -->
+<footer class="kr-footer">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-4">
+        <a class="kr-logo kr-logo--light" href="index.html" aria-label="Krewly.ca home">
+          <img class="kr-logo__mark" src="assets/images/logo-mark.svg" alt="" width="34" height="41">
+          <span class="kr-logo__name" aria-hidden="true">
+            <span class="kr-logo__text">Krewly<span class="kr-logo__tld">.ca</span></span>
+            <span class="kr-logo__tagline">DISCOVER • COMPARE • CONNECT • BOOK</span>
+          </span>
+        </a>
+        <p class="kr-footer__about">Krewly helps people across Canada discover, compare and contact trusted local businesses – from event services to everyday needs.</p>
+      </div>
+
+      <div class="col-6 col-md-3 col-lg-2">
+        <h2 class="kr-footer__title">Company</h2>
+        <ul class="kr-footer__links">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-3 col-lg-2">
+        <h2 class="kr-footer__title">Popular Categories</h2>
+        <ul class="kr-footer__links" data-kr-slot="footer-categories">
+          <li><a href="businesses.html">Browse all businesses</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-3 col-lg-2">
+        <h2 class="kr-footer__title">Business Owners</h2>
+        <ul class="kr-footer__links">
+          <li><a href="add-business.html">Add Your Business</a></li>
+          <li><span class="kr-footer__soon">Business Login <span class="kr-badge kr-badge--muted">Coming soon</span></span></li>
+          <li><a href="contact.html?subject=advertising">Advertise With Us</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-3 col-lg-2">
+        <h2 class="kr-footer__title">Contact</h2>
+        <ul class="kr-footer__links">
+          <li><i class="bi bi-telephone" aria-hidden="true"></i><a data-kr-config="phone" href="contact.html"></a></li>
+          <li><i class="bi bi-envelope" aria-hidden="true"></i><a data-kr-config="email" href="contact.html"></a></li>
+          <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span data-kr-config="location"></span></li>
+        </ul>
+        <div class="kr-socials">
+          <a data-kr-social="facebook" href="#" aria-label="Krewly on Facebook" target="_blank" rel="noopener"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+          <a data-kr-social="instagram" href="#" aria-label="Krewly on Instagram" target="_blank" rel="noopener"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+          <a data-kr-social="linkedin" href="#" aria-label="Krewly on LinkedIn" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+          <a data-kr-social="x" href="#" aria-label="Krewly on X" target="_blank" rel="noopener"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="kr-footer__bottom">
+      <p class="mb-0">© <span data-kr-year></span> Krewly.ca. All rights reserved.</p>
+      <p class="mb-0">Proudly built for Canadian businesses <img class="kr-leaf" src="assets/images/maple-leaf.svg" alt="" width="14" height="15"></p>
+    </div>
+  </div>
+</footer>

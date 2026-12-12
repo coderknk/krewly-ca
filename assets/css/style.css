@@ -1,0 +1,359 @@
+/* ==========================================================================
+   Krewly.ca – design tokens, base and page-level layout
+   Every custom class is prefixed `kr-`. Bootstrap is themed through its own
+   CSS variables scoped to `.kr-page`; no Bootstrap class is overridden globally.
+   ========================================================================== */
+
+:root {
+  /* Brand */
+  --kr-primary: #d7262e;              /* Canadian red – primary actions */
+  --kr-primary-hover: #b91d25;
+  --kr-primary-rgb: 215, 38, 46;
+  --kr-primary-soft: #fdeceb;
+  --kr-primary-gradient: linear-gradient(135deg, #ee4a3d 0%, #cc2230 100%);
+  --kr-secondary: #16243d;            /* Logo navy – headings, dark surfaces */
+  --kr-secondary-hover: #0d1729;
+  --kr-secondary-rgb: 22, 36, 61;
+  --kr-secondary-soft: #e8edf6;
+  --kr-navy-deep: #0e2350;
+  --kr-navy-gradient: linear-gradient(160deg, #142c5e 0%, #0e1d3d 100%);
+
+  /* Surfaces & text */
+  --kr-bg: #ffffff;
+  --kr-bg-alt: #f4f7fb;
+  --kr-surface: #ffffff;
+  --kr-text: #1c2537;
+  --kr-text-muted: #5b6679;
+  --kr-text-subtle: #7d889c;
+  --kr-text-inverse: #ffffff;
+  --kr-border: #e4e9f1;
+  --kr-border-strong: #cdd5e2;
+
+  /* Feedback */
+  --kr-success: #17854f;
+  --kr-success-soft: #e5f5ec;
+  --kr-danger: #c42129;
+  --kr-danger-soft: #fdeceb;
+  --kr-info: #1f5fbf;
+  --kr-info-soft: #e7f0fd;
+  --kr-star: #f4a51c;
+
+  /* Category tints */
+  --kr-tint-pink: #fde3ea;
+  --kr-tint-lavender: #e6e4fb;
+  --kr-tint-blue: #dbe8f8;
+  --kr-tint-cream: #f7ebda;
+  --kr-tint-mint: #dcf1ea;
+  --kr-tint-lilac: #ece5fb;
+  --kr-tint-peach: #fde7da;
+
+  /* Typography */
+  --kr-font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --kr-font-logo: Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif;
+  --kr-fs-xs: .75rem;
+  --kr-fs-sm: .875rem;
+  --kr-fs-base: 1rem;
+  --kr-fs-lg: 1.125rem;
+  --kr-fs-h1: clamp(2.1rem, 1.4rem + 2.8vw, 3.5rem);
+  --kr-fs-h2: clamp(1.6rem, 1.25rem + 1.4vw, 2.35rem);
+  --kr-lh-tight: 1.15;
+  --kr-lh-base: 1.6;
+
+  /* Spacing */
+  --kr-space-1: .25rem;
+  --kr-space-2: .5rem;
+  --kr-space-3: .75rem;
+  --kr-space-4: 1rem;
+  --kr-space-5: 1.5rem;
+  --kr-space-6: 2rem;
+  --kr-space-7: 3rem;
+  --kr-space-8: 4rem;
+  --kr-section-y: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+
+  /* Shape & depth */
+  --kr-radius-sm: .5rem;
+  --kr-radius: .875rem;
+  --kr-radius-lg: 1.25rem;
+  --kr-radius-xl: 1.75rem;
+  --kr-radius-pill: 50rem;
+  --kr-shadow-sm: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .07);
+  --kr-shadow: 0 12px 32px -12px rgba(22, 36, 61, .2);
+  --kr-shadow-lg: 0 28px 60px -18px rgba(22, 36, 61, .38);
+  --kr-focus-ring: 0 0 0 .25rem rgba(var(--kr-primary-rgb), .25);
+  --kr-ease: cubic-bezier(.2, .7, .3, 1);
+  --kr-transition: .22s var(--kr-ease);
+  --kr-header-h: 76px;
+}
+
+/* ---------- Base (scoped to Krewly pages) ---------- */
+.kr-page {
+  --bs-body-font-family: var(--kr-font-sans);
+  --bs-body-color: var(--kr-text);
+  --bs-body-bg: var(--kr-bg);
+  --bs-heading-color: var(--kr-secondary);
+  --bs-border-color: var(--kr-border);
+  --bs-border-radius: var(--kr-radius-sm);
+  --bs-link-color-rgb: var(--kr-primary-rgb);
+  --bs-link-hover-color-rgb: 185, 29, 37;
+  font-family: var(--kr-font-sans);
+  color: var(--kr-text);
+  background: var(--kr-bg);
+  line-height: var(--kr-lh-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(.kr-page) :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: var(--kr-lh-tight);
+}
+
+.kr-page a:focus-visible { outline: 3px solid rgba(var(--kr-primary-rgb), .45); outline-offset: 2px; border-radius: 2px; }
+.kr-page ::selection { background: rgba(var(--kr-primary-rgb), .18); }
+.kr-page img { max-width: 100%; }
+
+.kr-skip-link {
+  position: absolute;
+  top: .5rem;
+  left: .5rem;
+  z-index: 2000;
+  padding: .6rem 1rem;
+  border-radius: var(--kr-radius-sm);
+  background: var(--kr-secondary);
+  color: #fff;
+}
+
+/* ---------- Utilities ---------- */
+.kr-text-primary { color: var(--kr-primary) !important; }
+.kr-text-muted { color: var(--kr-text-muted) !important; }
+.kr-bg-alt { background: var(--kr-bg-alt); }
+.kr-tint-pink { background: var(--kr-tint-pink); }
+.kr-tint-lavender { background: var(--kr-tint-lavender); }
+.kr-tint-blue { background: var(--kr-tint-blue); }
+.kr-tint-cream { background: var(--kr-tint-cream); }
+.kr-tint-mint { background: var(--kr-tint-mint); }
+.kr-tint-lilac { background: var(--kr-tint-lilac); }
+.kr-tint-peach { background: var(--kr-tint-peach); }
+.kr-leaf { display: inline-block; width: .8em; height: .86em; vertical-align: -.05em; }
+
+/* ---------- Sections ---------- */
+.kr-section { padding-block: var(--kr-section-y); }
+.kr-section--tight { padding-block: clamp(2rem, 1.5rem + 2vw, 3rem); }
+.kr-section--alt { background: var(--kr-bg-alt); }
+.kr-section--dark {
+  --bs-heading-color: #fff;
+  position: relative;
+  overflow: hidden;
+  background: var(--kr-navy-gradient);
+  color: rgba(255, 255, 255, .8);
+}
+
+.kr-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+}
+.kr-eyebrow {
+  display: inline-block;
+  margin-bottom: .6rem;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--kr-primary);
+}
+.kr-section-title { font-size: var(--kr-fs-h2); margin: 0; }
+.kr-section-lead { max-width: 60ch; margin: .75rem 0 0; color: var(--kr-text-muted); font-size: 1.05rem; }
+.kr-section--dark .kr-section-lead { color: rgba(255, 255, 255, .75); }
+
+/* ---------- Inner page hero ---------- */
+.kr-page-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+  background: linear-gradient(135deg, #f5f8fc 0%, #e5edf8 100%);
+  border-bottom: 1px solid var(--kr-border);
+}
+.kr-page-hero::after {
+  content: "";
+  position: absolute;
+  top: -3rem;
+  right: -2rem;
+  width: 18rem;
+  height: 19rem;
+  background: url("../images/maple-leaf.svg") center / contain no-repeat;
+  opacity: .06;
+  transform: rotate(14deg);
+  pointer-events: none;
+}
+.kr-page-hero > .container { position: relative; z-index: 1; }
+.kr-page-hero__title { font-size: clamp(1.9rem, 1.4rem + 2vw, 2.9rem); font-weight: 800; margin: .25rem 0 .6rem; }
+.kr-page-hero__lead { max-width: 62ch; margin: 0; color: var(--kr-text-muted); font-size: 1.075rem; }
+.kr-page-hero .kr-search { margin-top: 1.5rem; max-width: 860px; }
+
+/* ---------- Home hero ---------- */
+.kr-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+  background: linear-gradient(180deg, #f5f8fc 0%, #e6eef9 100%);
+}
+.kr-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -2;
+  width: min(64%, 1100px);
+  background: var(--kr-hero-bg) center right / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+}
+.kr-hero__leaf {
+  position: absolute;
+  top: 2.5rem;
+  left: 44%;
+  z-index: -1;
+  width: 11rem;
+  opacity: .07;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+.kr-hero__tagline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+  color: var(--kr-secondary);
+}
+.kr-hero__tagline li + li::before { content: "|"; margin-right: .75rem; color: var(--kr-border-strong); }
+.kr-hero__title { font-size: var(--kr-fs-h1); font-weight: 800; letter-spacing: -.035em; margin-bottom: 1.1rem; }
+.kr-hero__lead { max-width: 38ch; margin-bottom: 2rem; font-size: clamp(1.05rem, 1rem + .4vw, 1.3rem); color: #334055; }
+.kr-hero .kr-search { max-width: 660px; }
+.kr-hero__band { position: relative; margin-top: clamp(2.5rem, 2rem + 3vw, 4.5rem); color: var(--kr-navy-deep); }
+.kr-hero__wave { display: block; width: 100%; height: clamp(40px, 6vw, 90px); margin-bottom: -1px; }
+.kr-hero__band-inner { padding: .75rem 0 clamp(2rem, 1.5rem + 2vw, 3rem); background: var(--kr-navy-deep); }
+
+/* Hero carousel (promotional slides) */
+.kr-hero-carousel .carousel-item { padding: 1.25rem 1rem .5rem; }
+.kr-collage {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(.5rem, 1.2vw, 1rem);
+  transform: perspective(1600px) rotateY(-14deg) rotateX(3deg);
+}
+.kr-collage__tile {
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-radius: clamp(1rem, 2vw, 1.6rem);
+  background: var(--kr-bg-alt);
+  box-shadow: var(--kr-shadow-lg);
+}
+.kr-collage__tile:nth-child(3n + 2) { margin-top: -12%; margin-bottom: 12%; }
+.kr-collage__tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--kr-ease); }
+.kr-collage__tile:hover img { transform: scale(1.06); }
+.kr-promo {
+  position: relative;
+  aspect-ratio: 6 / 5;
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-radius: var(--kr-radius-xl);
+  box-shadow: var(--kr-shadow-lg);
+  transform: perspective(1600px) rotateY(-14deg) rotateX(3deg);
+}
+.kr-promo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(14, 35, 80, 0) 25%, rgba(14, 35, 80, .88) 100%);
+}
+.kr-promo__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.kr-promo__body { position: absolute; inset: auto 0 0 0; z-index: 1; padding: clamp(1.25rem, 3vw, 2.25rem); color: #fff; }
+.kr-promo__title { margin: 0 0 .5rem; font-size: clamp(1.4rem, 1rem + 1.6vw, 2.1rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+.kr-promo__text { max-width: 40ch; margin: 0 0 1.25rem; color: rgba(255, 255, 255, .88); }
+.kr-hero-carousel__controls { display: flex; align-items: center; justify-content: flex-end; gap: .75rem; margin-top: .75rem; padding-inline: 1rem; }
+.kr-hero-carousel .carousel-indicators { position: static; margin: 0; gap: .5rem; }
+.kr-hero-carousel .carousel-indicators [data-bs-target] {
+  width: 10px;
+  height: 10px;
+  margin: 0;
+  border: 0;
+  border-radius: 5px;
+  background: var(--kr-secondary);
+  opacity: .25;
+  transition: width var(--kr-transition), opacity var(--kr-transition), background-color var(--kr-transition);
+}
+.kr-hero-carousel .carousel-indicators .active { width: 28px; opacity: 1; background: var(--kr-primary); }
+.kr-hero-carousel__pause {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--kr-border-strong);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--kr-secondary);
+  font-size: .8rem;
+}
+.kr-hero-carousel__pause:focus-visible { outline: 0; box-shadow: var(--kr-focus-ring); }
+
+/* ---------- About page ---------- */
+.kr-media-frame { position: relative; overflow: hidden; border-radius: var(--kr-radius-xl); box-shadow: var(--kr-shadow-lg); }
+.kr-media-frame img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+.kr-statement {
+  height: 100%;
+  padding: clamp(1.5rem, 1.25rem + 1.5vw, 2.5rem);
+  border-radius: var(--kr-radius-xl);
+  background: #fff;
+  border: 1px solid var(--kr-border);
+  box-shadow: var(--kr-shadow-sm);
+}
+.kr-statement__icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: 1.25rem;
+  border-radius: var(--kr-radius);
+  background: var(--kr-primary-soft);
+  color: var(--kr-primary);
+  font-size: 1.4rem;
+}
+.kr-statement p:last-child { margin-bottom: 0; }
+
+.kr-cta {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2rem, 1.5rem + 3vw, 3.5rem);
+  border-radius: var(--kr-radius-xl);
+  background: var(--kr-navy-gradient);
+  color: rgba(255, 255, 255, .8);
+  --bs-heading-color: #fff;
+}
+.kr-cta::after {
+  content: "";
+  position: absolute;
+  right: -2rem;
+  bottom: -3rem;
+  width: 16rem;
+  height: 17rem;
+  background: url("../images/maple-leaf.svg") center / contain no-repeat;
+  opacity: .12;
+  transform: rotate(-14deg);
+  pointer-events: none;
+}
+.kr-cta > * { position: relative; z-index: 1; }
+
+/* ---------- Legal placeholder pages ---------- */
+.kr-prose { max-width: 75ch; }
+.kr-prose h2 { font-size: 1.3rem; margin: 2rem 0 .6rem; }
+.kr-prose p, .kr-prose li { color: var(--kr-text-muted); }

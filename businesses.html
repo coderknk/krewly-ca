@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore Businesses | Krewly.ca</title>
+  <meta name="description" content="Search and filter local businesses across Canada by service, category, city, province and rating.">
+  <link rel="canonical" href="https://krewly.ca/businesses">
+  <meta name="theme-color" content="#16243d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Krewly.ca">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:title" content="Explore Businesses | Krewly.ca">
+  <meta property="og:description" content="Search and filter local businesses across Canada by service, category, city, province and rating.">
+  <meta property="og:url" content="https://krewly.ca/businesses">
+  <meta property="og:image" content="https://krewly.ca/assets/images/og-krewly.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="kr-page" data-kr-page="businesses">
+  <a class="visually-hidden-focusable kr-skip-link" href="#main">Skip to main content</a>
+  <div data-kr-include="header"></div>
+
+  <main id="main" class="kr-listing-page">
+    <section class="kr-page-hero">
+      <div class="container">
+        <div id="krBreadcrumbs">
+          <nav aria-label="Breadcrumb"><ol class="breadcrumb kr-breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Explore Businesses</li>
+          </ol></nav>
+        </div>
+        <h1 class="kr-page-hero__title" id="krListingTitle">Explore Businesses</h1>
+        <p class="kr-page-hero__lead">Search trusted local businesses across Canada and compare services, prices and reviews.</p>
+        <div class="kr-search" role="search" aria-label="Search businesses">
+          <div class="kr-search__field">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <label class="visually-hidden" for="krQ">Business name or service</label>
+            <input class="kr-search__input" id="krQ" name="q" form="krFilterForm" type="search" placeholder="Business name or service" autocomplete="off">
+          </div>
+          <div class="kr-search__field">
+            <i class="bi bi-geo-alt" aria-hidden="true"></i>
+            <label class="visually-hidden" for="krLocation">City or postal code</label>
+            <input class="kr-search__input" id="krLocation" name="location" form="krFilterForm" type="text" placeholder="City or postal code" autocomplete="address-level2">
+          </div>
+          <button class="btn kr-btn kr-btn-primary kr-search__submit" type="submit" form="krFilterForm"><i class="bi bi-search" aria-hidden="true"></i> Search</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="kr-section kr-section--tight" aria-label="Search results">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-3">
+            <aside class="offcanvas-lg offcanvas-start kr-filters" tabindex="-1" id="krFilterPanel" aria-labelledby="krFilterTitle">
+              <div class="offcanvas-header">
+                <h2 class="offcanvas-title h5" id="krFilterTitle">Filters</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#krFilterPanel" aria-label="Close filters"></button>
+              </div>
+              <div class="offcanvas-body">
+                <form class="kr-filters__form kr-form" id="krFilterForm" action="businesses.html" method="get">
+                  <div class="kr-filters__head d-none d-lg-flex">
+                    <h2>Filters</h2>
+                    <button type="reset" class="kr-filters__reset">Clear all</button>
+                  </div>
+
+                  <div class="kr-filter-group">
+                    <label class="form-label" for="krCategory">Category</label>
+                    <select class="form-select" id="krCategory" name="category">
+                      <option value="">All categories</option>
+                    </select>
+                  </div>
+
+                  <div class="kr-filter-group">
+                    <label class="form-label" for="krSubcategory">Subcategory</label>
+                    <select class="form-select" id="krSubcategory" name="subcategory" disabled>
+                      <option value="">All subcategories</option>
+                    </select>
+                  </div>
+
+                  <div class="kr-filter-group">
+                    <label class="form-label" for="krProvince">Province / territory</label>
+                    <select class="form-select" id="krProvince" name="province">
+                      <option value="">All of Canada</option>
+                    </select>
+                  </div>
+
+                  <div class="kr-filter-group">
+                    <label class="form-label" for="krCity">City</label>
+                    <input class="form-control" id="krCity" name="city" type="text" list="krCityOptions" placeholder="e.g. Toronto" autocomplete="address-level2">
+                    <datalist id="krCityOptions"></datalist>
+                  </div>
+
+                  <fieldset class="kr-filter-group">
+                    <legend class="form-label">Minimum rating</legend>
+                    <div class="kr-rating-options">
+                      <input class="btn-check" type="radio" name="rating" id="krRatingAny" value="" checked>
+                      <label class="kr-rating-option" for="krRatingAny">Any</label>
+                      <input class="btn-check" type="radio" name="rating" id="krRating45" value="4.5">
+                      <label class="kr-rating-option" for="krRating45">4.5+ <i class="bi bi-star-fill" aria-hidden="true"></i></label>
+                      <input class="btn-check" type="radio" name="rating" id="krRating4" value="4">
+                      <label class="kr-rating-option" for="krRating4">4+ <i class="bi bi-star-fill" aria-hidden="true"></i></label>
+                      <input class="btn-check" type="radio" name="rating" id="krRating35" value="3.5">
+                      <label class="kr-rating-option" for="krRating35">3.5+ <i class="bi bi-star-fill" aria-hidden="true"></i></label>
+                    </div>
+                  </fieldset>
+
+                  <div class="kr-filters__footer d-lg-none">
+                    <button type="reset" class="btn kr-btn kr-btn-outline">Clear all</button>
+                    <button type="submit" class="btn kr-btn kr-btn-primary">Show results</button>
+                  </div>
+                </form>
+              </div>
+            </aside>
+          </div>
+
+          <div class="col-lg-9">
+            <div class="kr-results-toolbar" id="krResultsTop">
+              <p class="kr-results-count" id="krResultCount" aria-live="polite">Loading businesses…</p>
+              <div class="kr-results-toolbar__actions">
+                <button class="btn kr-btn kr-btn-outline kr-btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#krFilterPanel" aria-controls="krFilterPanel">
+                  <i class="bi bi-sliders" aria-hidden="true"></i> Filters
+                </button>
+                <label class="kr-results-toolbar__label" for="krSort">Sort by</label>
+                <select class="form-select form-select-sm" id="krSort" name="sort" form="krFilterForm">
+                  <option value="">Relevance</option>
+                  <option value="rating">Highest rated</option>
+                  <option value="reviews">Most reviewed</option>
+                  <option value="newest">Newest</option>
+                  <option value="name">Name (A–Z)</option>
+                </select>
+              </div>
+            </div>
+            <div class="kr-active-filters" id="krActiveFilters" aria-label="Active filters"></div>
+            <div class="kr-results" id="krResults"></div>
+            <div class="mt-4" id="krPagination"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-kr-include="footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/mock-data.js" defer></script>
+  <script src="assets/js/api.js" defer></script>
+  <script src="assets/js/common.js" defer></script>
+  <script src="assets/js/listings.js" defer></script>
+</body>
+</html>

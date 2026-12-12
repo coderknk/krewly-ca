@@ -1,0 +1,34 @@
+<!-- Krewly shared header. Production: render server-side (see docs/BACKEND-HANDOVER.md). -->
+<header class="kr-header">
+  <nav class="navbar navbar-expand-lg kr-navbar" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand kr-logo" href="index.html" aria-label="Krewly.ca home">
+        <img class="kr-logo__mark" src="assets/images/logo-mark.svg" alt="" width="34" height="41">
+        <span class="kr-logo__text" aria-hidden="true">Krewly<span class="kr-logo__tld">.ca</span></span>
+      </a>
+      <button class="navbar-toggler kr-navbar__toggler" type="button" data-bs-toggle="collapse" data-bs-target="#krMainNav" aria-controls="krMainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="krMainNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" data-kr-nav="home" href="index.html">Home</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" data-kr-nav="categories" href="businesses.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Categories</a>
+            <ul class="dropdown-menu kr-dropdown" data-kr-slot="nav-categories">
+              <li><span class="dropdown-item-text small text-body-secondary">Loading categories…</span></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" data-kr-nav="businesses" href="businesses.html">Explore Businesses</a></li>
+          <li class="nav-item"><a class="nav-link" data-kr-nav="about" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" data-kr-nav="contact" href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="kr-header__actions">
+          <a class="kr-header__phone" data-kr-config="phone" href="contact.html">
+            <i class="bi bi-telephone-fill" aria-hidden="true"></i><span data-kr-config-text></span>
+          </a>
+          <a class="btn kr-btn kr-btn-primary" data-kr-nav="add-business" href="add-business.html"><i class="bi bi-plus-circle" aria-hidden="true"></i> Add Business</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>

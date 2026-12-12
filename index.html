@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Krewly.ca – Find Trusted Local Businesses Across Canada</title>
+  <meta name="description" content="Discover, compare and book trusted local businesses across Canada – photographers, makeup artists, DJs, caterers, decorators, banquet halls and more.">
+  <link rel="canonical" href="https://krewly.ca/">
+  <meta name="theme-color" content="#16243d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Krewly.ca">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:title" content="Krewly.ca – Find Trusted Local Businesses Across Canada">
+  <meta property="og:description" content="Discover, compare and book trusted local businesses across Canada – photographers, makeup artists, DJs, caterers, decorators, banquet halls and more.">
+  <meta property="og:url" content="https://krewly.ca/">
+  <meta property="og:image" content="https://krewly.ca/assets/images/og-krewly.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="kr-page" data-kr-page="home">
+  <a class="visually-hidden-focusable kr-skip-link" href="#main">Skip to main content</a>
+  <div data-kr-include="header"></div>
+
+  <main id="main">
+    <!-- A. Hero carousel + search -->
+    <section class="kr-hero" aria-labelledby="krHeroTitle" style="--kr-hero-bg: url('https://images.unsplash.com/photo-1507992781348-310259076fe0?auto=format&amp;fit=crop&amp;w=1600&amp;q=70')">
+      <img class="kr-hero__leaf" src="assets/images/maple-leaf.svg" alt="" width="176" height="190">
+      <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-6">
+            <ul class="kr-hero__tagline" aria-label="What you can do on Krewly">
+              <li>Discover</li><li>Compare</li><li>Connect</li><li>Book</li>
+            </ul>
+            <h1 class="kr-hero__title" id="krHeroTitle">Find Trusted Local Businesses Across <span class="kr-text-primary">Canada</span> <img class="kr-leaf" src="assets/images/maple-leaf.svg" alt="" width="40" height="43"></h1>
+            <p class="kr-hero__lead">From events to everyday services – discover, compare and book trusted professionals near you.</p>
+            <form class="kr-search" action="businesses.html" method="get" role="search" aria-label="Search businesses">
+              <div class="kr-search__field">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <label class="visually-hidden" for="krHeroQ">Service or business name</label>
+                <input class="kr-search__input" id="krHeroQ" name="q" type="search" placeholder="Service or business, e.g. DJ" autocomplete="off">
+              </div>
+              <div class="kr-search__field">
+                <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                <label class="visually-hidden" for="krHeroLocation">City or postal code</label>
+                <input class="kr-search__input" id="krHeroLocation" name="location" type="text" placeholder="City or postal code" autocomplete="address-level2">
+              </div>
+              <button class="btn kr-btn kr-btn-primary kr-search__submit" type="submit"><i class="bi bi-search" aria-hidden="true"></i> Search</button>
+            </form>
+          </div>
+          <div class="col-lg-6">
+            <div id="krHeroCarousel" class="carousel slide carousel-fade kr-hero-carousel" aria-roledescription="carousel" aria-label="Featured on Krewly">
+              <div class="carousel-inner">
+                <div class="carousel-item active"><div class="kr-skeleton kr-skeleton--block" aria-hidden="true"></div></div>
+              </div>
+              <div class="kr-hero-carousel__controls">
+                <div class="carousel-indicators"></div>
+                <button type="button" class="kr-hero-carousel__pause" aria-label="Pause slideshow"><i class="bi bi-pause-fill" aria-hidden="true"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="kr-hero__band">
+        <svg class="kr-hero__wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 64C240 16 480 0 720 24s480 72 720 40V100H0Z"/></svg>
+        <div class="kr-hero__band-inner">
+          <div class="container">
+            <nav aria-label="Browse by category">
+              <ul class="kr-quick-cats" data-kr-home="quick"></ul>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B. Popular categories -->
+    <section class="kr-section" aria-labelledby="krCategoriesTitle">
+      <div class="container">
+        <div class="kr-section-head">
+          <div>
+            <span class="kr-eyebrow">Browse</span>
+            <h2 class="kr-section-title" id="krCategoriesTitle">Popular Categories</h2>
+          </div>
+          <a class="kr-link-arrow" href="businesses.html">All businesses <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="row g-3 g-lg-4" data-kr-home="categories"></div>
+      </div>
+    </section>
+
+    <!-- C. Popular businesses -->
+    <section class="kr-section kr-section--alt" aria-labelledby="krPopularTitle">
+      <div class="container">
+        <div class="kr-section-head">
+          <div>
+            <span class="kr-eyebrow">Top rated</span>
+            <h2 class="kr-section-title" id="krPopularTitle">Popular Businesses</h2>
+            <p class="kr-section-lead">Highly rated local professionals that customers keep coming back to.</p>
+          </div>
+          <a class="kr-link-arrow" href="businesses.html?sort=rating">View more <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="row g-4" data-kr-home="popular_businesses"></div>
+      </div>
+    </section>
+
+    <!-- D. Recently added businesses -->
+    <section class="kr-section" aria-labelledby="krRecentTitle">
+      <div class="container">
+        <div class="kr-section-head">
+          <div>
+            <span class="kr-eyebrow">Just joined</span>
+            <h2 class="kr-section-title" id="krRecentTitle">Recently Added Businesses</h2>
+          </div>
+          <a class="kr-link-arrow" href="businesses.html?sort=newest">See all new listings <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="row g-4" data-kr-home="recent_businesses"></div>
+      </div>
+    </section>
+
+    <!-- E. Client testimonials -->
+    <section class="kr-section kr-section--alt" aria-labelledby="krTestimonialsTitle">
+      <div class="container">
+        <div class="kr-section-head">
+          <div>
+            <span class="kr-eyebrow">Testimonials</span>
+            <h2 class="kr-section-title" id="krTestimonialsTitle">What Our Customers Say</h2>
+          </div>
+        </div>
+        <div class="row g-4" data-kr-home="testimonials"></div>
+      </div>
+    </section>
+
+    <!-- F. Why choose Krewly -->
+    <section class="kr-section kr-section--dark" aria-labelledby="krWhyTitle">
+      <div class="container">
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-lg-4">
+            <span class="kr-eyebrow">Why Krewly</span>
+            <h2 class="kr-section-title" id="krWhyTitle">Why Choose Krewly</h2>
+            <p class="kr-section-lead">Everything you need to find the right local business, in one place – designed for Canadians.</p>
+            <a class="btn kr-btn kr-btn-primary mt-4" href="businesses.html">Start exploring <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div>
+          <div class="col-lg-8">
+            <div class="row g-3 g-md-4">
+              <div class="col-md-6"><div class="kr-feature">
+                <span class="kr-feature__icon" aria-hidden="true"><i class="bi bi-search-heart"></i></span>
+                <h3 class="kr-feature__title">Easy business discovery</h3>
+                <p class="kr-feature__text">Search by service, business name, city or postal code, then filter by category, province and rating.</p>
+              </div></div>
+              <div class="col-md-6"><div class="kr-feature">
+                <span class="kr-feature__icon" aria-hidden="true"><i class="bi bi-grid-3x3-gap"></i></span>
+                <h3 class="kr-feature__title">Multiple service categories</h3>
+                <p class="kr-feature__text">From makeup artists and photographers to caterers, venues and rentals – with more categories over time.</p>
+              </div></div>
+              <div class="col-md-6"><div class="kr-feature">
+                <span class="kr-feature__icon" aria-hidden="true"><i class="bi bi-calendar-check"></i></span>
+                <h3 class="kr-feature__title">Convenient booking enquiries</h3>
+                <p class="kr-feature__text">Send booking requests, quote requests or availability checks designed for each type of business.</p>
+              </div></div>
+              <div class="col-md-6"><div class="kr-feature">
+                <span class="kr-feature__icon" aria-hidden="true"><i class="bi bi-card-checklist"></i></span>
+                <h3 class="kr-feature__title">Detailed business information</h3>
+                <p class="kr-feature__text">See services, prices in CAD, photos, opening hours and customer reviews on every profile.</p>
+              </div></div>
+              <div class="col-md-6"><div class="kr-feature">
+                <span class="kr-feature__icon" aria-hidden="true"><i class="bi bi-people"></i></span>
+                <h3 class="kr-feature__title">Customer-focused experience</h3>
+                <p class="kr-feature__text">Clean, accessible and mobile-friendly, so you can plan from any device.</p>
+              </div></div>
+              <div class="col-md-6"><a class="kr-feature kr-feature--cta d-block text-decoration-none" href="add-business.html">
+                <span class="kr-feature__icon" aria-hidden="true"><i class="bi bi-shop"></i></span>
+                <h3 class="kr-feature__title text-white">Own a business?</h3>
+                <p class="kr-feature__text">Add your business to Krewly and reach customers near you. <i class="bi bi-arrow-right" aria-hidden="true"></i></p>
+              </a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. Recent blogs -->
+    <section class="kr-section" aria-labelledby="krBlogTitle">
+      <div class="container">
+        <div class="kr-section-head">
+          <div>
+            <span class="kr-eyebrow">Guides &amp; tips</span>
+            <h2 class="kr-section-title" id="krBlogTitle">Recent Blogs</h2>
+          </div>
+        </div>
+        <div class="row g-4" data-kr-home="blogs"></div>
+      </div>
+    </section>
+  </main>
+
+  <div data-kr-include="footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/mock-data.js" defer></script>
+  <script src="assets/js/api.js" defer></script>
+  <script src="assets/js/common.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
+</body>
+</html>

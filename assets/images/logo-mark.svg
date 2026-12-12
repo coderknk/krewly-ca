@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 580" role="img" aria-label="Krewly">
+  <defs><linearGradient id="kr-pin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EE4A3D"/><stop offset="1" stop-color="#CC2230"/></linearGradient></defs>
+  <path fill="url(#kr-pin)" d="M240 573C170 522 6 390 6 238a234 234 0 0 1 468 0c0 152-164 284-234 335Z"/>
+  <circle cx="240" cy="234" r="158" fill="#fff"/>
+  <path fill="#16243D" d="M164 140h50v83l84-83h68l-100 98 106 130h-68l-76-94-14 14v80h-50Z"/>
+</svg>

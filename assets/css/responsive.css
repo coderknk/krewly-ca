@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Krewly.ca – responsive rules (mobile-first; Bootstrap 5 breakpoints)
+   ========================================================================== */
+
+/* ---------- ≥ 576px ---------- */
+@media (min-width: 576px) {
+  .kr-quick-cats { gap: 1.5rem; }
+}
+
+/* ---------- ≥ 768px ---------- */
+@media (min-width: 768px) {
+  .kr-business-card--row { flex-direction: row; }
+  .kr-business-card--row .kr-business-card__media { flex: 0 0 34%; aspect-ratio: auto; min-height: 15rem; }
+  .kr-business-card--row .kr-business-card__media img { position: absolute; inset: 0; } /* image never dictates card height */
+  .kr-business-card--row .kr-business-card__logo { margin-top: 0; }
+  .kr-business-card--row .kr-business-card__body { padding: 1.35rem 1.5rem; }
+  .kr-steps { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- ≥ 992px ---------- */
+@media (min-width: 992px) {
+  .kr-quick-cats { grid-template-columns: repeat(6, 1fr); }
+  .kr-steps { grid-template-columns: repeat(4, 1fr); }
+
+  .kr-navbar .nav-link.active::after {
+    content: "";
+    position: absolute;
+    right: var(--bs-navbar-nav-link-padding-x);
+    bottom: .1rem;
+    left: var(--bs-navbar-nav-link-padding-x);
+    height: 2px;
+    border-radius: 2px;
+    background: var(--kr-primary);
+  }
+
+  .kr-filters { position: sticky; top: calc(var(--kr-header-h) + 1rem); }
+  .kr-filters__form {
+    padding: 1.5rem;
+    border: 1px solid var(--kr-border);
+    border-radius: var(--kr-radius-lg);
+    background: #fff;
+    box-shadow: var(--kr-shadow-sm);
+  }
+}
+
+/* ---------- < 1200px ---------- */
+@media (max-width: 1199.98px) {
+  .kr-header__phone span { display: none; }
+}
+
+/* ---------- < 992px (tablet & mobile) ---------- */
+@media (max-width: 991.98px) {
+  :root { --kr-header-h: 66px; }
+
+  .kr-navbar .navbar-collapse { max-height: calc(100vh - var(--kr-header-h)); overflow-y: auto; padding: .5rem 0 1.25rem; }
+  .kr-navbar .nav-link { padding-block: .85rem; border-bottom: 1px solid var(--kr-border); }
+  .kr-navbar .dropdown-menu { border: 0; box-shadow: none; padding-left: .5rem; }
+  .kr-header__actions { flex-direction: column; align-items: stretch; gap: .75rem; margin-top: 1rem; }
+  .kr-header__phone { justify-content: center; padding: .5rem; }
+  .kr-header__phone span { display: inline; }
+  .kr-header__actions .kr-btn { width: 100%; --bs-btn-padding-y: .8rem; }
+
+  .kr-hero::before { width: 100%; opacity: .25; }
+  .kr-hero__leaf { left: auto; right: 1rem; }
+  .kr-hero__lead { max-width: none; }
+  .kr-collage, .kr-promo { transform: none; }
+
+  .kr-filters .offcanvas-body { padding-top: 0; }
+}
+
+/* ---------- < 768px (mobile) ---------- */
+@media (max-width: 767.98px) {
+  .kr-search { flex-direction: column; align-items: stretch; padding: .5rem; border-radius: var(--kr-radius-lg); }
+  .kr-search__field { padding: 0 .6rem; }
+  .kr-search__field + .kr-search__field { border-top: 1px solid var(--kr-border); border-left: 0; }
+  .kr-search__input { padding: .85rem 0; font-size: 1rem; }
+  .kr-search__submit { width: 100%; margin-top: .25rem; }
+
+  .kr-hero__tagline { font-size: .9rem; }
+  .kr-quick-cat__icon { font-size: 1.75rem; }
+  .kr-hero-carousel .carousel-item { padding-inline: 0; }
+
+  .kr-section-head { align-items: flex-start; }
+  .kr-results-toolbar__actions { width: 100%; }
+  .kr-results-toolbar .form-select { flex: 1; min-width: 0; }
+
+  .kr-profile-head__actions { width: 100%; }
+  .kr-profile-head__actions .btn { flex: 1; }
+  .kr-service { flex-direction: column; gap: .35rem; }
+  .kr-price { text-align: left; }
+  .kr-review__head .kr-stars { margin-left: 0; width: 100%; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .kr-page *, .kr-page *::before, .kr-page *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Always single-column, regardless of breakpoint (e.g. steps inside a sidebar) */
+.kr-steps--stacked { grid-template-columns: 1fr; }
